@@ -4,6 +4,7 @@ import TelegramHeader from '../components/telegram-header';
 import NavigationTabs from '../components/navigation-tabs';
 import GalleryView from '../components/gallery-view';
 import UnlockedGalleryView from '../components/unlocked-gallery-view';
+import SurpriseMeView from '../components/surprise-me-view';
 import EarnKeysView from '../components/earn-keys-view';
 import ReferralView from '../components/referral-view';
 import AdModal from '../components/ad-modal';
@@ -11,7 +12,7 @@ import UnlockModal from '../components/unlock-modal';
 
 export default function Home() {
   const { appUser, isLoading, updateUser, isReady, debugInfo } = useTelegram();
-  const [activeTab, setActiveTab] = useState<'gallery' | 'unlocked' | 'earn' | 'referral'>('gallery');
+  const [activeTab, setActiveTab] = useState<'gallery' | 'unlocked' | 'surprise' | 'earn' | 'referral'>('gallery');
   const [showAdModal, setShowAdModal] = useState(false);
   const [showUnlockModal, setShowUnlockModal] = useState(false);
   const [selectedImageId, setSelectedImageId] = useState<string | null>(null);
@@ -61,6 +62,9 @@ export default function Home() {
         )}
         {activeTab === 'unlocked' && (
           <UnlockedGalleryView user={appUser} />
+        )}
+        {activeTab === 'surprise' && (
+          <SurpriseMeView user={appUser} onUpdateUser={updateUser} />
         )}
         {activeTab === 'earn' && (
           <EarnKeysView 

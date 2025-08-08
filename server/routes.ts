@@ -143,6 +143,42 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Watch ad to earn keys
+  // Surprise unlock endpoint - unlock random premium image after 5 ads
+  app.post("/api/surprise-unlock", async (req, res) => {
+    try {
+      const { userId } = req.body;
+      
+      const user = await storage.getUser(userId);
+      if (!user) {
+        return res.status(404).json({ error: "User not found" });
+      }
+
+      // Get a random premium image that user hasn't unlocked
+      const unlockedImageIds = await storage.getUserUnlockedImages(userId);
+      const unlockedIds = unlockedImageIds.map((ui: any) => ui.imageId);
+      
+      const allPremiumImages = await storage.getImages();
+      const availableImages = allPremiumImages.filter((img: any) => 
+        img.isPremium && !unlockedIds.includes(img.id)
+      );
+      
+      if (availableImages.length === 0) {
+        return res.status(400).json({ error: "No premium images available to unlock" });
+      }
+      
+      // Select random image
+      const randomImage = availableImages[Math.floor(Math.random() * availableImages.length)];
+      
+      // Unlock the image
+      await storage.unlockImage(userId, randomImage.id);
+      
+      res.json({ success: true, unlockedImage: randomImage });
+    } catch (error) {
+      console.error('Surprise unlock error:', error);
+      res.status(500).json({ error: "Failed to unlock surprise image" });
+    }
+  });
+
   app.post("/api/watch-ad", async (req, res) => {
     try {
       const { userId } = watchAdSchema.parse(req.body);
