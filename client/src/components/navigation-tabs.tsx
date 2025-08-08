@@ -1,13 +1,14 @@
-import { Images, Gift, Share } from 'lucide-react';
+import { Images, Gift, Share, Unlock } from 'lucide-react';
 
 interface NavigationTabsProps {
-  activeTab: 'gallery' | 'earn' | 'referral';
-  onTabChange: (tab: 'gallery' | 'earn' | 'referral') => void;
+  activeTab: 'gallery' | 'unlocked' | 'earn' | 'referral';
+  onTabChange: (tab: 'gallery' | 'unlocked' | 'earn' | 'referral') => void;
 }
 
 export default function NavigationTabs({ activeTab, onTabChange }: NavigationTabsProps) {
   const tabs = [
     { id: 'gallery', label: 'Gallery', icon: Images },
+    { id: 'unlocked', label: 'Unlocked', icon: Unlock },
     { id: 'earn', label: 'Earn Keys', icon: Gift },
     { id: 'referral', label: 'Refer', icon: Share },
   ] as const;

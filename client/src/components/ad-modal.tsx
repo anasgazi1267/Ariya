@@ -19,10 +19,10 @@ export default function AdModal({ isOpen, onClose, user, onUpdateUser }: AdModal
   const { toast } = useToast();
 
   const handleWatchAd = async () => {
-    if (user.dailyAdsWatched >= 200) {
+    if (user.dailyAdsWatched >= 500) {
       toast({
         title: "Daily Limit Reached",
-        description: "You've reached the maximum of 200 ads per day. Come back tomorrow!",
+        description: "You've reached the maximum of 500 ads per day. Come back tomorrow!",
         variant: "destructive"
       });
       return;
@@ -77,13 +77,13 @@ export default function AdModal({ isOpen, onClose, user, onUpdateUser }: AdModal
           </p>
           
           <div className="text-xs text-text-secondary mb-4">
-            Daily Progress: {user.dailyAdsWatched}/200
+            Daily Progress: {user.dailyAdsWatched}/500
           </div>
           
           <div className="space-y-3">
             <button 
               onClick={handleWatchAd}
-              disabled={isAdLoading || isProcessing || user.dailyAdsWatched >= 200}
+              disabled={isAdLoading || isProcessing || user.dailyAdsWatched >= 500}
               className="w-full bg-gradient-to-r from-accent to-blue-500 text-white py-3 rounded-lg font-medium disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2"
             >
               {isAdLoading || isProcessing ? (

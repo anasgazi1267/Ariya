@@ -8,8 +8,8 @@ interface EarnKeysViewProps {
 }
 
 export default function EarnKeysView({ user, onShowAdModal, onUpdateUser }: EarnKeysViewProps) {
-  const dailyProgress = (user.dailyAdsWatched / 200) * 100;
-  const remainingAds = 200 - user.dailyAdsWatched;
+  const dailyProgress = (user.dailyAdsWatched / 500) * 100;
+  const remainingAds = 500 - user.dailyAdsWatched;
 
   return (
     <div>
@@ -22,7 +22,7 @@ export default function EarnKeysView({ user, onShowAdModal, onUpdateUser }: Earn
       <div className="bg-dark-card rounded-xl p-6 mb-6 border border-gray-800">
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-lg font-semibold">Daily Progress</h3>
-          <span className="text-sm text-text-secondary">{user.dailyAdsWatched}/200</span>
+          <span className="text-sm text-text-secondary">{user.dailyAdsWatched}/500</span>
         </div>
         <div className="w-full bg-gray-700 rounded-full h-3">
           <div 
@@ -50,10 +50,10 @@ export default function EarnKeysView({ user, onShowAdModal, onUpdateUser }: Earn
               <div className="text-lg font-bold text-gold">+1 Key</div>
               <button 
                 onClick={onShowAdModal}
-                disabled={user.dailyAdsWatched >= 200}
+                disabled={user.dailyAdsWatched >= 500}
                 className="bg-gradient-to-r from-accent to-blue-500 text-white px-4 py-2 rounded-lg text-sm font-medium mt-2 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {user.dailyAdsWatched >= 200 ? 'Limit Reached' : 'Watch Ad'}
+                {user.dailyAdsWatched >= 500 ? 'Limit Reached' : 'Watch Ad'}
               </button>
             </div>
           </div>

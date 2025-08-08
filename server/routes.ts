@@ -168,7 +168,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
 
-      if (user.dailyAdsWatched >= 200) {
+      if (user.dailyAdsWatched >= 500) {
         return res.status(400).json({ error: "Daily ad limit reached" });
       }
 
