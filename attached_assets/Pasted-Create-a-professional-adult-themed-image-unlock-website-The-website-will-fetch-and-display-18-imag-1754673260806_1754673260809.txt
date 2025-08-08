@@ -1,0 +1,51 @@
+Create a professional adult-themed image unlock website. The website will fetch and display 18+ images from an external API (assume API is available and fetches categorized content like anime, realistic, cosplay, etc.). Each image is locked by default and requires 10 keys to unlock.
+যার যার টেলিগ্রাম একাউন্ট দিয়ে অটোমেটিক লগইন হয়ে যাবে টেলিগ্রাম একাউন্ট ডিটেক্ট করে লগইন হয়ে যাবে এটা যদি করতে না পারো কিন্তু লেখার সিস্টেম ঠিক রাখতে হবে 
+আসলে এটা কি আমি টেলিগ্রাম মিনি অ্যাপ বানাবো এটা বর্তমান মিনি অ্যাপ এর লিংক এই লিঙ্ক দিয়ে প্রফেশনাল রেফার লিংক তৈরি করো এবং প্রতি রেফারে পাঁচটি চাবি পাবে
+http://t.me/AriaWifuubot/Ariya 
+The unlocking system works in two ways:
+waifu.pics API https://api.waifu.pics/sfw/waifu
+https://api.waifu.pics/nsfw/waifu
+
+
+Jikan API https://api.jikan.moe/v4/anime?q=death%20note
+
+waifu.im API"AYI5xNFUBvLosl2CgduYW2hZrCpZaM1oq-MOBzpdS0cjFCFJnU3z8X5BtaL4fnU__uScUQBBqpBOHlW1_X2NM7BXS5JRfrSd4zQEkmDDSoWfx4oAmKBhlEbB8id4jbhzRiiQgAOcO6wvS6Fqkd2x6s_KDzfIXKc33Aqam3SrSNU"
+https://api.waifu.im/sfw/waifu/?apikey=YOUR_API_KEY
+
+
+
+API imag https://api.nekosapi.com/v4
+ওয়েবসাইট একটা বাটন থাকবে "Surprise Me" ওইখানে ক্লিক করার পর দুইটা বিজ্ঞাপন দেখলে রেনডম ছবি আসবে https://api.nekosapi.com/v4/images/random এটা ব্যবহার করলে হতো রেনডম ছবি আসবে
+1. **Key Unlock:**
+   - A locked image displays a “🔓 Unlock with 10 Keys” button.
+   - If the user has 10 or more keys, they can click to unlock and view the image instantly.
+
+2. **Ad Unlock:**
+   - If the user doesn’t have enough keys, a message appears: “Not enough keys! Watch ads to earn keys.”
+   - Below this, a “🎥 Watch Ad to Earn 1 Key” button appears.
+   - Each ad watched adds 1 key to the user’s account (simulate this using a simple counter for now).
+
+Pages Required:
+- 🔑 Dashboard showing total available keys
+- 🖼️ Image Gallery with lock/unlock status
+- 🎁 Earn Keys page with “Watch Ad” option
+- ⚙️ Admin panel to manage images and categories (add/remove/update)
+
+Design Style:
+- Responsive and mobile-friendly
+- Dark theme with neon accent colors
+- Professional adult website layout
+- Use cards to display images, locked status, and unlock buttons
+- Clear feedback to the user on key balance and unlock progress
+
+Do not include explicit images directly in the editor. Use placeholders such as `https://yourdomain.com/image-placeholder.jpg`.
+
+Include a dummy API fetch code or JSON placeholder for future integration.
+
+Supabase integration 
+anon public eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im15ZGh5YXh0Ynh4bmxzZmlldHJ5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTQ2NTc2OTgsImV4cCI6MjA3MDIzMzY5OH0.ljAvNe-_EKNN2V7On-FfNToUoLRyeSbJxDSYyGhfwrg
+
+Supabase project ID "mydhyaxtbxxnlsfietry"
+
+সব এপিআই আমার মনে হয় কাজ করবে কিন্তু এটা ১০০% শিউর কাজ করবে waifu.im
+
