@@ -9,7 +9,7 @@ import AdModal from '../components/ad-modal';
 import UnlockModal from '../components/unlock-modal';
 
 export default function Home() {
-  const { appUser, isLoading, updateUser, isReady } = useTelegram();
+  const { appUser, isLoading, updateUser, isReady, debugInfo } = useTelegram();
   const [activeTab, setActiveTab] = useState<'gallery' | 'earn' | 'referral'>('gallery');
   const [showAdModal, setShowAdModal] = useState(false);
   const [showUnlockModal, setShowUnlockModal] = useState(false);
@@ -33,6 +33,8 @@ export default function Home() {
           <div className="text-4xl mb-4">❌</div>
           <h1 className="text-xl font-bold text-text-primary mb-2">Connection Failed</h1>
           <p className="text-text-secondary">Unable to connect to Telegram Mini App</p>
+          <p className="text-xs text-text-secondary mt-2">Debug: Loading={isLoading.toString()}, AppUser={!!appUser}</p>
+          {debugInfo && <p className="text-xs text-yellow-500 mt-1">{debugInfo}</p>}
         </div>
       </div>
     );

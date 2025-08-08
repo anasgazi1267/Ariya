@@ -121,7 +121,7 @@ export class DatabaseStorage implements IStorage {
     let query = db.select().from(images);
     
     if (category && category !== 'all') {
-      query = query.where(eq(images.category, category));
+      return query.where(eq(images.category, category)).orderBy(desc(images.createdAt)).limit(limit).offset(offset);
     }
     
     return query.orderBy(desc(images.createdAt)).limit(limit).offset(offset);
@@ -138,7 +138,8 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getRandomImage(): Promise<Image | undefined> {
-    const result = await db.select().from(images).orderBy(sql`RANDOM()`).limit(1);
+    const sqlRandom = sql`RANDOM()`;
+    const result = await db.select().from(images).orderBy(sqlRandom).limit(1);
     return result[0];
   }
 
@@ -192,17 +193,18 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getReferralStats(userId: string): Promise<{ totalReferrals: number; keysEarned: number }> {
+    const sumKeysEarned = sql`COALESCE(SUM(keys_earned), 0)::integer`;
     const result = await db
       .select({ 
         totalReferrals: count(),
-        keysEarned: sql<number>`COALESCE(SUM(${referrals.keysEarned}), 0)`
+        keysEarned: sumKeysEarned
       })
       .from(referrals)
       .where(eq(referrals.referrerId, userId));
     
     return {
-      totalReferrals: result[0].totalReferrals,
-      keysEarned: Number(result[0].keysEarned)
+      totalReferrals: result[0]?.totalReferrals || 0,
+      keysEarned: Number(result[0]?.keysEarned) || 0
     };
   }
 }

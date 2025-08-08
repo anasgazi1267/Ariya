@@ -38,6 +38,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           lastName: telegramUser.last_name,
           photoUrl: telegramUser.photo_url,
           referredBy: telegramUser.referral_code,
+          referralCode: '',  // Will be generated in storage
         };
         
         user = await storage.createUser(userData);
